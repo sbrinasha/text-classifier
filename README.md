@@ -37,20 +37,39 @@ To explore step by step, open the notebook: `jupyter notebook notebooks/01_explo
 
 ## Results
 
-Fill this in after your first run (numbers are in `results/metrics.json`).
+Trained on 3,603 posts from 4 newsgroups (sci.space, comp.graphics, rec.autos, talk.politics.misc), tested on a held-out 20% (721 posts).
 
 | Model | Accuracy | Precision (macro) | Recall (macro) | F1 (macro) |
 |---|---|---|---|---|
-| Baseline (most frequent class) | | | | |
-| TF-IDF + Logistic Regression | | | | |
+| Baseline (most frequent class) | 0.265 | 0.066 | 0.250 | 0.105 |
+| TF-IDF + Logistic Regression | **0.899** | **0.897** | **0.899** | **0.898** |
+
+Per class:
+
+| Class | Precision | Recall | F1 | Test posts |
+|---|---|---|---|---|
+| comp.graphics | 0.93 | 0.91 | 0.92 | 191 |
+| rec.autos | 0.89 | 0.93 | 0.91 | 188 |
+| sci.space | 0.91 | 0.86 | 0.88 | 191 |
+| talk.politics.misc | 0.86 | 0.90 | 0.88 | 151 |
 
 ![Confusion matrix](results/confusion_matrix.png)
 
+Top words the model relies on for each class:
+
+| Class | Top words |
+|---|---|
+| comp.graphics | graphics, image, file, 3d, files, computer, thanks, format |
+| rec.autos | car, cars, engine, dealer, ford, oil, drive, toyota |
+| sci.space | space, orbit, moon, nasa, shuttle, launch, earth, sky |
+| talk.politics.misc | people, government, clinton, gay, tax, men, sex, children |
+
 ## What I learned
 
-- Which classes get confused with each other, and why (look at the confusion matrix):
-- What the top words per class tell me about what the model learned:
-- One thing I changed and how it affected the scores:
+- **The model clearly beats the baseline.** Guessing the most common class gives 26.5% accuracy; the model reaches 89.9%, with every class between 0.88 and 0.92 F1, so no topic is being ignored.
+- **sci.space has the lowest recall (0.86).** About 14% of space posts were labelled as another topic; the confusion matrix shows where they went.
+- **The top words show what the model actually learned.** Most are real topic words (orbit, nasa, engine, dealer), but some are habits of the data rather than the topic: "thanks" ranks highly for comp.graphics because people asking for graphics help often end their posts with it.
+- **Accuracy alone isn't enough.** Macro precision, recall and F1 treat each class equally, which matters when classes are different sizes (talk.politics.misc has fewer posts than the others).
 
 ## Ideas to try next
 
