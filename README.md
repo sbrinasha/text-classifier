@@ -1,6 +1,6 @@
 # Text Classifier: TF-IDF + Logistic Regression
 
-Mini-project 1 of my Machine Learning Engineer prep plan. It sorts text documents into topics automatically, the same kind of content classification used in document-processing systems.
+It sorts text documents into topics automatically, the same kind of content classification used in document-processing systems.
 
 ## What it does
 
